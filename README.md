@@ -16,6 +16,7 @@ This repository is the canonical public surface for two install paths:
 - **ChatGPT / Codex** — OpenAI's plugin ecosystem.
 - **Gemini CLI** — Google's CLI extension ecosystem.
 - **Microsoft Copilot** — the Within agent in the Microsoft 365 Agent Store, or a custom Copilot Studio agent.
+- **AWS Quick** — a custom MCP connector, or the AWS Quick desktop app.
 
 
 ## What it does
@@ -95,6 +96,14 @@ Your Microsoft 365 administrator may need to allow Within first.
 To build your own agent instead: Copilot Studio -> New agent -> Tools -> Add tool -> Add new MCP -> `https://api.within.ai/mcp` (OAuth 2.0, Dynamic discovery) -> Publish
 
 Full walkthrough: <https://developers.within.ai/install/microsoft-copilot>
+
+## Install — AWS Quick
+
+AWS Quick -> Customize -> Connectors -> Create -> Cloud connector -> Model Context Protocol (MCP) -> `https://api.within.ai/mcp` (User authentication, Default OAuth app) -> sign in to Within -> Publish -> Share
+
+Creating the connector needs AWS Quick Enterprise. For personal use, add `https://api.within.ai/mcp` as a remote local connector in the AWS Quick desktop app with a Within API key as the token.
+
+Full walkthrough: <https://developers.within.ai/install/aws-quick>
 
 ## Authentication
 You will need to be a Within customer to access this app.
