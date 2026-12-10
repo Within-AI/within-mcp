@@ -59,7 +59,8 @@
               "install/cursor",
               "install/gemini-cli",
               "install/github-copilot",
-              "install/microsoft-copilot"
+              "install/microsoft-copilot",
+              "install/aws-quick"
             ]
           },
           {
