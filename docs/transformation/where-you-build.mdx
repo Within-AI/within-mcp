@@ -13,7 +13,7 @@ These components have separate responsibilities.
 | Component | Responsibility | Boundary |
 |---|---|---|
 | Advisor | Analyze process evidence and create Within-native outputs inside Within | Work remains in the Within product experience |
-| Within MCP | Give an authorized AI client read-only access to Company Brain context | Process data access is read-only; optional feedback submission sends feedback to Within analytics |
+| Within MCP | Give an authorized AI client read-only access to Company Brain context | MCP tools cannot change workspace data |
 | Your AI client | Reason over the retrieved context and use the client's tools to create files, code, skills, or actions outside Within | The client's permissions and approval controls govern those actions |
 
 This boundary matters when a build uses several systems. The MCP supplies Within context. If the assistant drafts a document, commits code, or calls another connector, the AI client performs that action through its own tools.
@@ -78,7 +78,7 @@ Within exposes two useful levels of process evidence. L3 is the process graph: t
   </Step>
 </Steps>
 
-Activity timelines can be large. Use low or medium verbosity and request one `activity_block_index` returned by the tool at a time. The citation tool can return timelines only for the authenticated user's own sessions; if it cannot retrieve one, state that limitation rather than treating the observation summary as primary evidence.
+Activity timelines can be large. Use low or medium verbosity and request one `activity_block_index` returned by the tool at a time. The citation tool is available only to workspace admins; if it is unavailable or cannot retrieve a timeline, state that limitation rather than treating the observation summary as primary evidence.
 
 ## Choose the build method
 

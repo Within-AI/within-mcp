@@ -4,11 +4,11 @@ description: "What the MCP does not do today — and what's coming."
 icon: "triangle-exclamation"
 ---
 
-The Within MCP is read-mostly and scoped intentionally. Knowing where it stops keeps assistant behavior honest.
+The Within MCP is read-only and scoped intentionally. Knowing where it stops keeps assistant behavior honest.
 
 ## Read-only access
 
-Workspace data tools available through the MCP are query-only. The optional [`submit_feedback`](/tools/feedback) tool sends user-approved feedback to Within analytics. You can search, read, explore, and analyze. You cannot create or modify processes, artifacts, or graph entities through the MCP — those writes happen in the Within UI.
+All tools available through the MCP are read-only. You can search, read, explore, and analyze. You cannot create or modify processes, artifacts, or graph entities through the MCP — those writes happen in the Within UI.
 
 ## Authentication coverage
 
@@ -17,6 +17,10 @@ OAuth is supported in Claude, ChatGPT, Claude Code (via the plugin), Codex (via 
 ## Workspace scope
 
 Each connection is scoped to one Within workspace. If the user belongs to multiple workspaces, they switch by reconnecting (OAuth) or by using a key generated in the other workspace (API key) — see [Authentication → Switching workspaces](/authentication#switching-workspaces).
+
+## Rate limits and timeouts
+
+Each user can make up to 120 tool calls per minute in each workspace. If 100 of a user's tool calls fail within a minute, further calls are refused until that minute passes. A single tool call times out after 60 seconds. When a limit is hit, the tool returns an error, and the assistant can retry later.
 
 ## Tool surface evolves
 

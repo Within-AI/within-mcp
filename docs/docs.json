@@ -138,8 +138,7 @@
               "tools/process-index",
               "tools/observations-and-changes",
               "tools/artifacts",
-              "tools/workspace",
-              "tools/feedback"
+              "tools/workspace"
             ]
           }
         ]

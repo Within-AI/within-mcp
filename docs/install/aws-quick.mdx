@@ -15,7 +15,7 @@ AWS Quick connects to Within through Within's remote MCP server at `https://api.
 ### What you need
 
 - **An AWS Quick account that can create connectors.** AWS's [MCP integration guide](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html) lists the requirements. If **Create → Cloud connector** isn't available to you, ask your AWS Quick administrator to create the connector and share it with you.
-- **A Within account** with access to a workspace that has [MCP enabled](/authentication#enable-the-mcp-in-your-workspace). Everyone who uses the connector needs their own Within account, because each person signs in to Within and sees only what their account can see. Don't have one? [Sign up for access](https://www.within.ai/contact).
+- **A Within account** with [MCP access](/authentication#workspace-access) in a Within workspace. Everyone who uses the connector needs their own Within account, because each person signs in to Within and sees only what their account can see. Don't have one? [Sign up for access](https://www.within.ai/contact).
 
 ### How it fits together
 
@@ -116,10 +116,10 @@ The [Tool reference](/tools/overview) lists the tools Within offers today.
     The **Description** field accepts only letters, numbers, spaces, and `. , ! ? - _`. Characters such as colons and quotation marks aren't accepted. Use the description from step 2 as written.
   </Accordion>
   <Accordion title="Sign-in to Within fails">
-    The most common cause is that MCP isn't enabled in the Within workspace yet. Follow [Enable the MCP in your workspace](/authentication#enable-the-mcp-in-your-workspace), then sign in again. Also check that you sign in with the account you use for Within.
+    Check that you sign in with the account you use for Within and that your role includes MCP access in the workspace. See [Workspace access](/authentication#workspace-access).
   </Accordion>
   <Accordion title="AWS Quick asks you to sign in again">
-    Within sign-ins expire after a period of time. In **Customize → Connectors**, choose **Sign in** on the Within row, or select **Within** and choose **Sign in** on its panel.
+    Within sign-in sessions last at most 7 days. In **Customize → Connectors**, choose **Sign in** on the Within row, or select **Within** and choose **Sign in** on its panel.
   </Accordion>
   <Accordion title="New Within tools don't appear">
     Custom MCP connectors don't refresh on their own. The connector owner chooses **Sync** on the Within panel. See [Keep the tool list current](#keep-the-tool-list-current).
@@ -178,7 +178,7 @@ AWS Quick should use Within's tools and answer from the processes in your worksp
 
 <AccordionGroup>
   <Accordion title="Within's tools don't respond">
-    Check that the URL is exactly `https://api.within.ai/mcp`, that the token is a current Within API key, and that MCP is [enabled in the workspace](/authentication#enable-the-mcp-in-your-workspace) the key was created in. Local connectors work only on the machine where you added them, while it's on and connected.
+    Check that the URL is exactly `https://api.within.ai/mcp`, that the token is a current Within API key, and that your role includes MCP access in the workspace the key was created for. See [Workspace access](/authentication#workspace-access). Local connectors work only on the machine where you added them, while it's on and connected.
   </Accordion>
   <Accordion title="Requests time out">
     Raise **Timeout (seconds)** on the connector. The maximum is 300.

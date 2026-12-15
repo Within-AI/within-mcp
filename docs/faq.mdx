@@ -8,13 +8,13 @@ If your question isn't here, reach out to [hello@within.ai](mailto:hello@within.
 
 <AccordionGroup>
   <Accordion title="I keep getting a sign-in or auth error. What's wrong?" icon="key">
-    The most common cause is that the MCP hasn't been enabled in your Within workspace yet. Both OAuth and API-key auth require this one-time setup:
+    Check these in order:
 
-    1. Log in to Within in a browser.
-    2. Go to **Settings → MCP**.
-    3. Pick the workspace you want to expose and complete the in-app setup.
+    1. You sign in with the account you use for Within.
+    2. Your role in the workspace includes MCP access. Ask your Within workspace admin if you're not sure.
+    3. For API keys: the key is active, not expired, and created for the workspace you want to read from.
 
-    Then retry the sign-in or Bearer-token request from your AI client. See [Authentication → Enable the MCP in your workspace](/authentication#enable-the-mcp-in-your-workspace) for the canonical reference.
+    See [Authentication → Workspace access](/authentication#workspace-access) for the canonical reference.
   </Accordion>
 
   <Accordion title="My organization doesn't have Within yet. Can I use this?" icon="building">
@@ -35,9 +35,9 @@ If your question isn't here, reach out to [hello@within.ai](mailto:hello@within.
   </Accordion>
 
   <Accordion title="How do I rotate or revoke an API key?" icon="rotate">
-    Go to **Settings → MCP** in your Within workspace. You can view, disable, or rotate existing keys from the same screen where you generated them.
+    Go to **Settings → MCP** in your Within workspace. You can view and disable existing keys from the same screen where you generated them. To rotate a key, generate a new one, update your client, then disable the old key.
 
-    If you suspect a key has been exposed, revoke it immediately, generate a new one, and update your client configuration. See [Authentication → Keep keys safe](/authentication#keep-keys-safe).
+    If you suspect a key has been exposed, disable it immediately, generate a new one, and update your client configuration. See [Authentication → Keep keys safe](/authentication#keep-keys-safe).
   </Accordion>
 
   <Accordion title="How do I confirm the MCP is connected?" icon="circle-check">
@@ -51,7 +51,7 @@ If your question isn't here, reach out to [hello@within.ai](mailto:hello@within.
   </Accordion>
 
   <Accordion title="Can I create or edit processes through the MCP?" icon="pen-slash">
-    No. All process, artifact, and graph edits happen in the Within UI. The optional [`submit_feedback`](/tools/feedback) tool writes user-approved feedback to Within analytics. See [Limitations](/limitations).
+    No. All tools are read-only. Process, artifact, and graph edits happen in the Within UI. See [Limitations](/limitations).
   </Accordion>
 
   <Accordion title="The assistant says 'no evidence found in the workspace.' Is something broken?" icon="magnifying-glass">
