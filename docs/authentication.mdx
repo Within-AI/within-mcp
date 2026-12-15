@@ -15,34 +15,17 @@ Both methods scope the assistant to your active Within workspace and obey the sa
 
 The [Agent Development Kit](/adk/overview) has no sign-in of its own. It uses your client's Within MCP connection.
 
-## Enable the MCP in your workspace
+## Workspace access
 
-Whichever auth method your client uses, the very first step is to turn the MCP on for the workspace you want to expose. Sign-in and Bearer-token connections will both fail until this is done.
-
-<Steps>
-  <Step title="Log in to Within">
-    Sign in to your Within workspace in a browser.
-  </Step>
-  <Step title="Open MCP settings">
-    Go to **Settings → MCP**.
-  </Step>
-  <Step title="Pick the workspace to expose">
-    Select the workspace you want your assistant to read from. This is the workspace the MCP will be enabled for.
-  </Step>
-  <Step title="Complete the workspace setup">
-    Follow the in-app prompts to finish enabling the MCP. Once that's done, return to your AI client and continue with the install steps for it.
-  </Step>
-</Steps>
-
-<Warning>
-  If you try to sign in (OAuth) or send a Bearer token before completing the workspace setup, the request will fail. This is the most common cause of "auth failed" errors.
-</Warning>
+To connect, your role in the workspace must include MCP access. If you sign in successfully but requests fail with "MCP access denied", ask your Within workspace admin.
 
 See [FAQ](/faq) for other common install issues.
 
 ## OAuth
 
 When the client supports MCP OAuth, you don't handle any credentials yourself. The first time the assistant calls a Within tool, the client redirects you to sign in to Within. After that, the client manages the token.
+
+The MCP uses the OAuth 2.1 authorization code flow with PKCE (`S256`) and dynamic client registration, so clients register themselves and need no client ID or secret. Access tokens last one hour, and the client renews them with a refresh token that rotates on every use. A session lasts at most 7 days; after that, the client asks you to sign in again. Losing membership in the workspace ends the session.
 
 Per-client setup is covered in the [Install pages](/quickstart).
 
@@ -54,23 +37,23 @@ Per-client setup is covered in the [Install pages](/quickstart).
 
 API key auth uses a long-lived secret that you generate in Within and pass to the MCP server as a `Bearer` token. Use this for any custom or headless setup, or when a client doesn't yet support MCP OAuth.
 
-### Generate a key
+Each key belongs to the user who created it and to one workspace. Requests made with the key act as that user in that workspace.
 
-Make sure you've completed [Enable the MCP in your workspace](#enable-the-mcp-in-your-workspace) first — keys are scoped to the workspace you selected there.
+### Generate a key
 
 <Steps>
   <Step title="Open MCP settings in Within">
-    Go to **Settings → MCP** in the workspace you enabled.
+    Go to **Settings → MCP**. If you don't see it, ask your Within workspace admin.
   </Step>
   <Step title="Create the key">
-    Name it after the client you're connecting (e.g., `Claude Code – laptop`, `Cursor – work`). Set an expiration and click **Create**.
+    Click **Create key**. Name it after the client you're connecting (e.g., `Claude Code – laptop`, `Cursor – work`), choose the workspace, set an expiration (or **Never**), and click **Generate**.
   </Step>
   <Step title="Copy the key immediately">
     The full key is shown once. If you lose it, you'll need to generate a new one.
   </Step>
 </Steps>
 
-You can view, disable, or rotate existing keys from the same screen. Keys are bound to the workspace they were generated in — to work in a different workspace, generate a separate key there (see [Switching workspaces](#switching-workspaces)).
+You can view and disable existing keys from the same screen. To rotate a key, generate a new one, update your client, then disable the old key. Keys are bound to the workspace they were generated for — to work in a different workspace, generate a separate key for it (see [Switching workspaces](#switching-workspaces)).
 
 ### Pass the key to your client
 
@@ -104,14 +87,11 @@ Disconnect the Within connection in your client and reconnect. The reconnect flo
 
 ### API key
 
-API keys are bound to the workspace they were generated in — an existing key cannot be pointed at a different workspace.
+API keys are bound to the workspace they were generated for — an existing key cannot be pointed at a different workspace.
 
 <Steps>
-  <Step title="Enable the MCP in the other workspace">
-    If you haven't already, complete [Enable the MCP in your workspace](#enable-the-mcp-in-your-workspace) for the workspace you want to switch to.
-  </Step>
-  <Step title="Generate a key there">
-    In that workspace, go to **Settings → MCP** and create a new API key.
+  <Step title="Generate a key for the other workspace">
+    Go to **Settings → MCP**, click **Create key**, and choose the workspace you want to switch to.
   </Step>
   <Step title="Swap the Bearer token">
     Update your client to send the new key as the `Bearer` token. The connection now reads from the new workspace.

@@ -4,11 +4,11 @@ description: "How Within MCP connects to your AI tools, how it authenticates, an
 icon: "shield-halved"
 ---
 
-The Within MCP provides read-only access to your organization's process intelligence, plus optional user-approved feedback submission. This page is the canonical reference for security, architecture, and access-control questions — written so InfoSec, IT, and platform reviewers can use it directly.
+The Within MCP provides read-only access to your organization's process intelligence. This page is the canonical reference for security, architecture, and access-control questions — written so InfoSec, IT, and platform reviewers can use it directly.
 
 ## Integration scope
 
-The MCP does not integrate with external LLMs directly. Your AI client (Claude, ChatGPT, Cursor, and so on) connects to the MCP and uses whatever LLM that client runs. The MCP supplies process intelligence; the client supplies the model.
+MCP tool calls make no generative LLM calls on Within's side. Your AI client (Claude, ChatGPT, Cursor, and so on) connects to the MCP and uses whatever LLM that client runs. The MCP supplies process intelligence; the client supplies the model.
 
 Supported clients today:
 
@@ -37,10 +37,10 @@ Two methods are supported. Pick based on whether the session is interactive or a
 
 | Method | When to use |
 |---|---|
-| **OAuth** | Recommended for human, interactive sessions. Same sign-in flow as the Within web app — the AI client manages the token after sign-in. |
-| **Long-lived API key** | Recommended for background or automated agents. Generated from `Settings → MCP` in Within. Sent as a `Bearer` token on every request. |
+| **OAuth** | Recommended for human, interactive sessions. Same sign-in flow as the Within web app — the AI client manages the token after sign-in. OAuth 2.1 authorization code flow with PKCE and dynamic client registration. Access tokens last one hour and are renewed with rotating refresh tokens; sessions last at most 7 days. |
+| **Long-lived API key** | Recommended for background or automated agents. Generated per user and per workspace from `Settings → MCP` in Within, with an optional expiration. Sent as a `Bearer` token on every request. |
 
-API keys are revocable at any time from the same `Settings → MCP` screen. See [Authentication](/authentication) for per-client setup details.
+API keys can be disabled at any time from the same `Settings → MCP` screen. See [Authentication](/authentication) for per-client setup details.
 
 ## Authorization
 
@@ -48,13 +48,14 @@ Authorization is enforced by the same layer as the Within Advisor web applicatio
 
 - **Workspace boundaries** are enforced identically. MCP requests cannot read across workspaces the user is not a member of.
 - **Per-resource permissions** are enforced identically. If a user cannot see a process, observation, artifact, or graph entity in the web app, the MCP returns the same answer.
+- **MCP access** itself is a role permission. A user whose role doesn't include it can't use the MCP.
 - There is **no MCP-only access path** that bypasses the normal authorization layer.
 
 In short, the MCP inherits the user's existing posture. Granting MCP access does not broaden what a user can already see.
 
 ## Read-only data scope
 
-Workspace data tools are **read-only**. The exception is [`submit_feedback`](/tools/feedback), which sends explicitly approved feedback to Within analytics (`readOnlyHint: false`). The MCP does not modify user-facing data and cannot read across workspaces — each connection is scoped to a single workspace, set by the authenticated user's session or the workspace the API key was issued for.
+All tools are **read-only** (`readOnlyHint: true`). The MCP does not modify workspace data and cannot read across workspaces — each connection is scoped to a single workspace, set by the authenticated user's session or the workspace the API key was issued for.
 
 The MCP cannot:
 
@@ -76,9 +77,9 @@ The [Agent Development Kit](/adk/overview) is a plugin that runs inside the cust
 
 ## Summary for reviewers
 
-- **Connection**: AI client ↔ Within MCP over HTTPS + TLS. No direct external LLM integration; LLMs live inside the AI client.
+- **Connection**: AI client ↔ Within MCP over HTTPS + TLS. MCP tool calls make no generative LLM calls on Within's side; the LLM runs in the AI client.
 - **Hosting**: Same infrastructure as the Within web application.
-- **AuthN**: OAuth (interactive) or long-lived API key (automated). Both revocable from `Settings → MCP`.
+- **AuthN**: OAuth (interactive) or long-lived API key (automated). API keys can be disabled from `Settings → MCP`.
 - **AuthZ**: Identical to the Within web app — same workspace and per-resource permissions.
 - **Data scope**: Read-only. Cannot bypass user permissions.
 

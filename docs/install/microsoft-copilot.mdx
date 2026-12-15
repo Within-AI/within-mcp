@@ -16,7 +16,7 @@ There are two ways to use Within in Microsoft Copilot:
 
 - **Microsoft Copilot** in your organization's Microsoft 365. Within only uses actions, which [work in Microsoft 365 Copilot Chat](https://learn.microsoft.com/en-us/copilot/agents) as well as with a Microsoft 365 Copilot license.
 - **Your Microsoft 365 administrator's permission.** Many organizations require an administrator to allow agents from external publishers. See [For Microsoft 365 administrators](#for-microsoft-365-administrators).
-- **A Within account** with access to a Within workspace that has MCP enabled. Don't have one? [Sign up for access](https://www.within.ai/contact).
+- **A Within account** with access to a Within workspace. Don't have one? [Sign up for access](https://www.within.ai/contact).
 
 ### Add Within from the Agent Store
 
@@ -41,6 +41,7 @@ There are two ways to use Within in Microsoft Copilot:
 - **Allow Within.** In the [Microsoft 365 admin center](https://admin.cloud.microsoft), open **Agents → Settings** and make sure [agents built by external publishers](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-settings) are allowed for the users who need Within.
 - **Roll it out.** Under **Agents → All agents**, select **Within**, then [install it](https://learn.microsoft.com/en-us/microsoft-agent-365/admin/agent-details) for all users or specific groups, and optionally pin it for them.
 - **Approve requests.** Requests from users who clicked **Request approval** arrive in the [Teams admin center](https://admin.teams.microsoft.com) under **Manage apps**, not the Microsoft 365 admin center. [Approve and unblock](https://learn.microsoft.com/en-us/microsoftteams/user-requests-approve-apps) Within there.
+- **Nothing to register.** Users sign in with their Within account, not Microsoft Entra ID, so no Entra app registration, admin consent, or Azure resources are needed.
 
 Changes can take up to 24 hours to reach users.
 
@@ -61,7 +62,7 @@ Within should answer from the processes in your workspace.
     Your Microsoft 365 administrator controls which agents users can add. Click **Request approval**, or ask them to follow [For Microsoft 365 administrators](#for-microsoft-365-administrators).
   </Accordion>
   <Accordion title="Sign-in doesn't complete">
-    Make sure you sign in with the account you use for Within and that it has access to a workspace with MCP enabled. Then open a new chat with Within and try again. Still stuck? See the [FAQ](/faq) or email [hello@within.ai](mailto:hello@within.ai).
+    Make sure you sign in with the account you use for Within and that it has access to a Within workspace. Then open a new chat with Within and try again. Still stuck? See the [FAQ](/faq) or email [hello@within.ai](mailto:hello@within.ai).
   </Accordion>
 </AccordionGroup>
 

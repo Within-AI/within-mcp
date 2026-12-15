@@ -12,6 +12,7 @@ Artifacts are the source materials behind processes, including documents, record
 | `get_artifact_details` | Learn about a source and discover related materials. |
 | `get_artifact_content` | Read a source's extracted text or a specific passage. |
 | `search_artifact_text` | Locate a phrase or pattern within a source you have already found. |
+| `search_web_index` | Find external research, best practices, and case studies on improving a process with AI or automation. |
 
 ## Common workflows
 
@@ -20,6 +21,10 @@ Artifacts are the source materials behind processes, including documents, record
 - **Find related evidence:** inspect a source's details and follow its links to other materials.
 
 Use `search_artifacts` to search across sources and `search_artifact_text` to search within one source.
+
+## Web index
+
+`search_web_index` searches Within's shared index of external web research, not your workspace data. It returns extracted insights with their source URLs and corroborating sources. Treat the results as external findings rather than evidence of how your organization works, and check their applicability before recommending a change.
 
 ## Current schema
 
@@ -305,7 +310,7 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 | `start_line` | integer or null | No | First line. Default: `null`. Minimum: 1. |
 | `end_line` | integer or null | No | Last line. Default: `null`. Minimum: 1. |
 
-Range mode requires both line numbers, with the end at or after the start.
+Line numbers apply only in range mode. Without them, range mode reads from the first line to the last. When both are set, the end must be at or after the start.
 
 **Example request**
 
@@ -467,6 +472,60 @@ Range mode requires both line numbers, with the end at or after the start.
   "required": [
     "context",
     "resource_key",
+    "query"
+  ],
+  "type": "object",
+  "additionalProperties": false
+}
+```
+
+</details>
+
+</Accordion>
+
+<Accordion title="search_web_index">
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `query` | string | Yes | A standalone question about improving a process with AI or automation, including the relevant process, constraints, and context. Leave out personal or confidential identifiers. Minimum length: 1. Maximum length: 12000. |
+
+**Example request**
+
+```json
+{
+  "context": "Find external practices for automating invoice approval.",
+  "query": "How have finance teams used AI agents to reduce manual exception handling in invoice approval?"
+}
+```
+
+<details>
+<summary>Raw JSON Schema</summary>
+
+```json
+{
+  "properties": {
+    "context": {
+      "type": "string"
+    },
+    "query": {
+      "maxLength": 12000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "mcp_thread_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "context",
     "query"
   ],
   "type": "object",

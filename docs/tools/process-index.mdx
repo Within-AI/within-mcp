@@ -9,9 +9,11 @@ Use these tools to explore the process index or investigate a process in more de
 | Tool | When to use |
 |---|---|
 | `search_processes` | Find a process, department, or value stream related to your question. |
-| `get_process_hierarchy` | Browse how the organization's work is organized when you do not know where to start. |
+| `query_process_hierarchy` | Browse how the organization's work is organized when you do not know where to start, a page at a time, optionally with attribute values such as cycle time on each item. |
+| `get_process_hierarchy` | Browse how the organization's work is organized when you do not know where to start. Scheduled for deprecation on 2026-12-31; use `query_process_hierarchy`. |
 | `get_hierarchy_node_details` | Explore a particular group in the index and the processes beneath it. |
-| `get_process_details` | Understand a process's work, policies, supporting evidence, history, and dependencies. |
+| `query_process_details` | Understand a process's work, policies, supporting evidence, history, and dependencies, choosing how much task detail and which attributes to return. |
+| `get_process_details` | Understand a process's work, policies, supporting evidence, history, and dependencies. Scheduled for deprecation on 2026-12-31; use `query_process_details`. |
 
 ## Common workflows
 
@@ -87,6 +89,143 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 
 </Accordion>
 
+<Accordion title="query_process_hierarchy">
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `attribute_keys` | array of string or null | No | Attribute values to include on each item. Default: `[]`. |
+| `root` | object or null | No | Starting group. Default: `null`. |
+| `root.node_resource_key` | string or null | No | Group identifier. Default: `null`. |
+| `root.node_name` | string or null | No | Group name. Default: `null`. |
+| `max_depth` | integer or null | No | Hierarchy depth. Default: `null`. |
+| `limit` | integer | No | Items per page. Default: `50`. Range: 1–100. |
+| `offset` | integer | No | Items to skip. Default: `0`. Minimum: 0. |
+
+If `root` is supplied, include its identifier or name. Omit `root` to start from the top of the hierarchy. Omit `attribute_keys` or pass `[]` for structure only. `max_depth` limits levels, not page size; use `limit` and `offset` to page through results.
+
+**Example request**
+
+```json
+{
+  "context": "Browse the process hierarchy with cycle times.",
+  "max_depth": 2,
+  "attribute_keys": [
+    "cycle_time"
+  ],
+  "limit": 50,
+  "offset": 0
+}
+```
+
+<details>
+<summary>Raw JSON Schema</summary>
+
+```json
+{
+  "$defs": {
+    "NodeSelector": {
+      "properties": {
+        "node_resource_key": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "node_name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        }
+      },
+      "type": "object"
+    }
+  },
+  "properties": {
+    "context": {
+      "type": "string"
+    },
+    "attribute_keys": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": []
+    },
+    "root": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/NodeSelector"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "max_depth": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "limit": {
+      "default": 50,
+      "maximum": 100,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "offset": {
+      "default": 0,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "mcp_thread_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "context"
+  ],
+  "type": "object",
+  "additionalProperties": false
+}
+```
+
+</details>
+
+</Accordion>
+
 <Accordion title="get_process_hierarchy">
 
 | Parameter | Type | Required | Description |
@@ -97,6 +236,8 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 | `max_depth` | integer or null | No | Hierarchy depth. Default: `null`. |
 
 If `root` is supplied, include its identifier or name.
+
+Scheduled for deprecation on 2026-12-31. Use `query_process_hierarchy` with the same `root` and `max_depth`.
 
 **Example request**
 
@@ -278,6 +419,130 @@ Supply at least one of `node.node_resource_key` or `node.node_name`.
 
 </Accordion>
 
+<Accordion title="query_process_details">
+
+| Parameter | Type | Required | Description |
+|---|---|---|---|
+| `attribute_keys` | array of string or null | No | Attributes to return. Default: `null`. |
+| `process_resource_key` | string or null | No | Process identifier. Default: `null`. |
+| `process_name` | string or null | No | Process name. Default: `null`. |
+| `scope` | array of string or null | No | Details to include. Default: `null`. Values: `tasks`, `observations`, `dependencies`, `attributes`, `history`, `linked_artifacts`, `policies`, `tasks.summary`, `tasks.subtasks`, `tasks.steps`. |
+
+Supply a process identifier or name. The identifier takes precedence when both are provided.
+
+Omit `scope` to return attributes; pass `[]` to return only the process summary. `tasks.summary` returns tasks, `tasks.subtasks` adds subtasks, and `tasks.steps` adds execution steps; the most detailed task scope wins, and `tasks` is the same as `tasks.summary`. Omit `attribute_keys` to return all attributes; pass `[]` to return none.
+
+**Example request**
+
+```json
+{
+  "context": "Read invoice approval details.",
+  "process_name": "Invoice approval",
+  "scope": [
+    "attributes",
+    "tasks.steps"
+  ],
+  "attribute_keys": [
+    "cycle_time"
+  ]
+}
+```
+
+<details>
+<summary>Raw JSON Schema</summary>
+
+```json
+{
+  "properties": {
+    "context": {
+      "type": "string"
+    },
+    "attribute_keys": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "process_resource_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "process_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "scope": {
+      "anyOf": [
+        {
+          "items": {
+            "enum": [
+              "tasks",
+              "observations",
+              "dependencies",
+              "attributes",
+              "history",
+              "linked_artifacts",
+              "policies",
+              "tasks.summary",
+              "tasks.subtasks",
+              "tasks.steps"
+            ],
+            "type": "string"
+          },
+          "type": "array"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "mcp_thread_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "context"
+  ],
+  "type": "object",
+  "additionalProperties": false
+}
+```
+
+</details>
+
+</Accordion>
+
 <Accordion title="get_process_details">
 
 | Parameter | Type | Required | Description |
@@ -287,6 +552,8 @@ Supply at least one of `node.node_resource_key` or `node.node_name`.
 | `scope` | array of string or null | No | Details to include. Default: `null`. Values: `tasks`, `observations`, `dependencies`, `attributes`, `history`, `linked_artifacts`, `policies`. |
 
 Supply a process identifier or name. The identifier takes precedence when both are provided.
+
+Scheduled for deprecation on 2026-12-31. Use `query_process_details` with the same `process_resource_key` or `process_name`.
 
 **Example request**
 

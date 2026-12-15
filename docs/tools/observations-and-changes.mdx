@@ -10,7 +10,7 @@ Use these tools to answer "What changed?", "What happened?", and "What evidence 
 |---|---|
 | `get_recent_process_changes` | Find processes that have changed recently. |
 | `get_process_observations` | Understand how a process was performed and where a run differed from the documented approach. |
-| `get_observation_citation` | Examine the activity timeline behind an observation from one of your own sessions. |
+| `get_observation_citation` | Examine the activity timeline behind an observation. Workspace admins only. |
 | `list_sessions` | Review individual captures and the people and processes involved. |
 | `get_capture_stats` | Assess capture activity and participation, or compare contributions over time. |
 
@@ -20,7 +20,7 @@ An observation describes a captured execution of a process. Its activity timelin
 
 Observations can highlight useful departures from the documented process as well as friction or workarounds. Compare multiple observations before describing a pattern as recurring. Include timestamps when citing evidence.
 
-Session visibility and contributor breakdowns depend on your access. Activity timelines are available for your own sessions.
+Session visibility and contributor breakdowns depend on your access. Activity timelines are available to workspace admins through `get_observation_citation`; the tool doesn't appear for other users.
 
 ## Common workflows
 
@@ -185,13 +185,13 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 | `verbosity` | string | No | Detail level. Default: `"low"`. Values: `low`, `medium`, `high`. |
 | `activity_block_index` | integer or null | No | Activity block to retrieve. Default: `null`. Minimum: 0. |
 
-Only citations from your own sessions are available.
+Available to workspace admins. The tool doesn't appear for other users.
 
 **Example request**
 
 ```json
 {
-  "context": "Read evidence from a personal session.",
+  "context": "Read the evidence behind an observation.",
   "observation_resource_key": "observation_example",
   "verbosity": "medium"
 }
