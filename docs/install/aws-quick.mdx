@@ -1,0 +1,196 @@
+---
+title: "AWS Quick"
+description: "Add Within to AWS Quick as an MCP connector, or connect it in the AWS Quick desktop app."
+icon: "aws"
+---
+
+AWS Quick connects to Within through Within's remote MCP server at `https://api.within.ai/mcp`. There are two ways to set it up:
+
+- **Cloud connector (recommended):** one person adds Within to AWS Quick as a Model Context Protocol (MCP) connector and shares it with your team. Each person signs in with their own Within account.
+- **Desktop app:** you add Within to the AWS Quick desktop app for your own use, with a Within API key.
+
+<Tabs>
+<Tab title="Cloud connector" id="cloud-connector">
+
+### What you need
+
+- **An AWS Quick account that can create connectors.** AWS's [MCP integration guide](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html) lists the requirements. If **Create → Cloud connector** isn't available to you, ask your AWS Quick administrator to create the connector and share it with you.
+- **A Within account** with access to a workspace that has [MCP enabled](/authentication#enable-the-mcp-in-your-workspace). Everyone who uses the connector needs their own Within account, because each person signs in to Within and sees only what their account can see. Don't have one? [Sign up for access](https://www.within.ai/contact).
+
+### How it fits together
+
+| Term | Meaning |
+|---|---|
+| [Connector](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html) | Within's MCP server, added to AWS Quick once and shared with the people who need it. |
+| Tools | Within's tools, such as `search` and `fetch`. AWS Quick lists them under **Read tools** and lets the connector owner decide whether people approve each use. |
+| [Sign-in](https://docs.aws.amazon.com/quick/latest/userguide/quick-action-auth.html) | Each person's own connection to Within. AWS Quick stores the token and refreshes it. |
+| Sharing | How the connector owner makes Within available to other people in your AWS Quick account. |
+
+<Note>
+  Labels below match the AWS Quick console as of December 2026. If your console looks different, follow AWS's [MCP integration guide](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html) and use the values on this page.
+</Note>
+
+### Create the connector
+
+<Steps>
+  <Step title="Start a new cloud connector">
+    In AWS Quick, choose **Customize**, then the **Connectors** tab. Choose **Create**, then **Cloud connector**, and choose **Model Context Protocol**.
+
+    If AWS Quick says you already have a Model Context Protocol connector, it means any MCP connector in your account, not only Within. If the one listed is Within, choose **Use this** instead of creating a second one. Otherwise, choose **Create new anyway**.
+  </Step>
+  <Step title="Enter the connector details">
+    Set:
+
+    - **Name**: `Within`
+    - **Description**: `Process intelligence from Within - how our processes run, the systems and teams involved, and where to automate.`
+    - **MCP server endpoint**: `https://api.within.ai/mcp`
+    - **Connection type**: **Public network**
+    - **Auth connection type**: **Public network**
+
+    The description accepts only letters, numbers, spaces, and `. , ! ? - _`, so paste it as written. Choose **Continue**.
+  </Step>
+  <Step title="Keep the default OAuth app">
+    Leave **Auth configuration** set to **Default OAuth app** and choose **Continue**. You can't change this after the connector is created.
+
+    No client ID, client secret, or OAuth URLs are needed. AWS Quick registers itself with Within from the server URL, and creates the connector when you choose **Continue**.
+  </Step>
+  <Step title="Sign in to Within">
+    Choose **Sign in**. In the window that opens, enter your work email and sign in to Within. If you belong to several Within workspaces, choose the one AWS Quick should read from. When AWS Quick shows **Within connected**, choose **Next**.
+  </Step>
+  <Step title="Set tool permissions">
+    AWS Quick fetches Within's tools, which can take a couple of minutes, and lists them under **Read tools**. Within's tools only read from your workspace.
+
+    The **Default** setting applies to every tool:
+
+    - **Let users choose** (the default): each person sets their own preference the first time a tool runs.
+    - **Always ask**: people approve every tool call.
+    - **Disabled**: AWS Quick can't use the tool.
+
+    To change a single tool, expand **Read tools** and set it there. Choose **Continue**.
+  </Step>
+  <Step title="Share with your team (optional)">
+    Add the people or groups who should use Within, by name or email, with **Can use**. To give everyone in your AWS Quick account access, turn on **Share with all Quick users**. Share it only with people who have a Within account. Choose **Done**.
+  </Step>
+</Steps>
+
+### Share Within with your team
+
+Everyone you share with signs in with their own Within account. Each person opens **Customize → Connectors**, selects **Within**, and chooses **Sign in**. On the same panel, under **Your tools permissions**, each person can set their own approval preference for Within's tools.
+
+To share with more people later, select **Within** in **Customize → Connectors**, choose **Edit** (the pencil icon), and go to **Share (optional)**.
+
+### Verify the connector
+
+Open a new chat in AWS Quick and ask:
+
+```text
+Search Within for AI transformation opportunities across our processes — where could we build skills or deploy agents?
+```
+
+AWS Quick should show steps such as **Within search processes** and answer from the processes in your workspace.
+
+<Tip>
+  To give a team an assistant focused on Within, create a [custom agent](https://docs.aws.amazon.com/quick/latest/userguide/custom-agents.html). Choose **Customize → Agents → Create → From chat** and describe the agent. In the agent's **Capabilities**, check that Within is listed under **Connections**, or choose **+ Add** to add it.
+</Tip>
+
+### Keep the tool list current
+
+AWS Quick doesn't refresh a custom MCP connector's tools on its own. When Within adds or changes tools, the connector owner selects **Within** in **Customize → Connectors**, chooses **Sync**, and confirms. Afterwards, check the tool permissions under **Edit → Permissions**.
+
+The [Tool reference](/tools/overview) lists the tools Within offers today.
+
+### For AWS Quick administrators
+
+- **Control who can create, share, and use connectors.** AWS Quick [custom permissions](https://docs.aws.amazon.com/quick/latest/userguide/custom-permissions.html) limit these per user, role, or account.
+- **Set tool permissions.** The connector owner sets a default for Within's tools (**Let users choose**, **Always ask**, or **Disabled**) when creating the connector, and can change it later under **Edit → Permissions**. Check them after every **Sync**.
+- **Know what leaves AWS Quick.** When the assistant calls a Within tool, AWS Quick sends the tool's parameters, which come from the conversation, to `https://api.within.ai/mcp`. Within returns only what the signed-in user can see in Within. See AWS's [outbound connections](https://docs.aws.amazon.com/quick/latest/userguide/outbound-connections.html) and Within's [Security](/security) page.
+- **No VPC connection is needed.** Within's MCP server and sign-in endpoints are on the public internet, so both connection types stay on **Public network**.
+
+### Troubleshooting the cloud connector
+
+<AccordionGroup>
+  <Accordion title="Cloud connector isn't offered, or you can't create a connector">
+    Ask your AWS Quick administrator to create the Within connector and share it with you, or to give you permission to create connectors. AWS's [MCP integration guide](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html) lists the requirements.
+  </Accordion>
+  <Accordion title="The description field shows an error">
+    The **Description** field accepts only letters, numbers, spaces, and `. , ! ? - _`. Characters such as colons and quotation marks aren't accepted. Use the description from step 2 as written.
+  </Accordion>
+  <Accordion title="Sign-in to Within fails">
+    The most common cause is that MCP isn't enabled in the Within workspace yet. Follow [Enable the MCP in your workspace](/authentication#enable-the-mcp-in-your-workspace), then sign in again. Also check that you sign in with the account you use for Within.
+  </Accordion>
+  <Accordion title="AWS Quick asks you to sign in again">
+    Within sign-ins expire after a period of time. In **Customize → Connectors**, choose **Sign in** on the Within row, or select **Within** and choose **Sign in** on its panel.
+  </Accordion>
+  <Accordion title="New Within tools don't appear">
+    Custom MCP connectors don't refresh on their own. The connector owner chooses **Sync** on the Within panel. See [Keep the tool list current](#keep-the-tool-list-current).
+  </Accordion>
+  <Accordion title="Connector creation fails">
+    Check that **MCP server endpoint** is exactly `https://api.within.ai/mcp` and that both connection types are **Public network**. Then delete the failed connector (select it, then choose **⋮ → Delete**) and create it again. If it still fails, email [hello@within.ai](mailto:hello@within.ai) with the time of the attempt.
+  </Accordion>
+</AccordionGroup>
+
+For more, see AWS's [MCP integration troubleshooting](https://docs.aws.amazon.com/quick/latest/userguide/mcp-integration.html#mcp-integration-troubleshooting) and [connector troubleshooting](https://docs.aws.amazon.com/quick/latest/userguide/int-actions-troubleshooting.html).
+
+</Tab>
+<Tab title="Desktop app" id="desktop">
+
+Use the desktop app if you want Within in AWS Quick for yourself, without setting up a shared cloud connector. AWS documents a bearer token as the way to authenticate remote connectors in the desktop app, so this setup uses a Within [API key](/authentication#api-key) instead of signing in.
+
+### What you need on desktop
+
+- The [AWS Quick desktop app](https://docs.aws.amazon.com/quick/latest/userguide/getting-started-desktop.html), signed in to your AWS Quick account.
+- A Within API key. Generate one from **Settings → MCP** in your Within workspace. See [Generate a key](/authentication#generate-a-key).
+
+### Add Within to the desktop app
+
+<Steps>
+  <Step title="Start a local connector">
+    In the desktop app, open **Customize**, then the **Connectors** tab. Choose **Create**, then **Local connector**, and choose **Remote**.
+  </Step>
+  <Step title="Enter the connection details">
+    Set:
+
+    - **Name**: `Within`
+    - **URL**: `https://api.within.ai/mcp`
+    - **Token**: your Within API key
+    - **Description**: `Process intelligence from Within - how our processes run, the systems and teams involved, and where to automate.`
+    - **Timeout (seconds)**: `90`. Some Within searches take longer than the 30-second default.
+
+    Save the connector.
+  </Step>
+</Steps>
+
+<Warning>
+  Anyone with your API key can read everything your Within user can read. If the form lets you mark the token as secret, do so: AWS Quick then keeps it in your operating system's keychain rather than in its local settings files. Rotate the key from **Settings → MCP** in Within if it's exposed. See [Keep keys safe](/authentication#keep-keys-safe).
+</Warning>
+
+### Verify on desktop
+
+In a new chat in the desktop app, ask:
+
+```text
+Search Within for AI transformation opportunities across our processes — where could we build skills or deploy agents?
+```
+
+AWS Quick should use Within's tools and answer from the processes in your workspace.
+
+### Troubleshooting the desktop app
+
+<AccordionGroup>
+  <Accordion title="Within's tools don't respond">
+    Check that the URL is exactly `https://api.within.ai/mcp`, that the token is a current Within API key, and that MCP is [enabled in the workspace](/authentication#enable-the-mcp-in-your-workspace) the key was created in. Local connectors work only on the machine where you added them, while it's on and connected.
+  </Accordion>
+  <Accordion title="Requests time out">
+    Raise **Timeout (seconds)** on the connector. The maximum is 300.
+  </Accordion>
+  <Accordion title="You need a different Within workspace">
+    API keys belong to one workspace. Generate a key in the other workspace and replace the token. See [Switching workspaces](/authentication#switching-workspaces).
+  </Accordion>
+</AccordionGroup>
+
+</Tab>
+</Tabs>
+
+## If you don't have access
+
+If you don't have a Within account yet, [sign up for access](https://www.within.ai/contact). If your organization doesn't use AWS Quick, install Within in one of the [other clients](/quickstart) instead.
