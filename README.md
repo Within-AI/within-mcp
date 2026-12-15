@@ -99,9 +99,9 @@ Full walkthrough: <https://developers.within.ai/install/microsoft-copilot>
 
 ## Install — AWS Quick
 
-AWS Quick -> Customize -> Connectors -> Create -> Cloud connector -> Model Context Protocol (MCP) -> `https://api.within.ai/mcp` (User authentication, Default OAuth app) -> sign in to Within -> Publish -> Share
+AWS Quick -> Customize -> Connectors -> Create -> Cloud connector -> Model Context Protocol -> `https://api.within.ai/mcp` (Default OAuth app) -> sign in to Within -> set tool permissions -> share (optional)
 
-Creating the connector needs AWS Quick Enterprise. For personal use, add `https://api.within.ai/mcp` as a remote local connector in the AWS Quick desktop app with a Within API key as the token.
+For personal use, add `https://api.within.ai/mcp` as a remote local connector in the AWS Quick desktop app with a Within API key as the token.
 
 Full walkthrough: <https://developers.within.ai/install/aws-quick>
 
