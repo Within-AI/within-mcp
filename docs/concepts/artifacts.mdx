@@ -6,13 +6,13 @@ icon: "file"
 
 **Artifacts** are the source documents and recordings behind processes: BRDs, SOPs, video recordings, screenshots, audio, diagrams, logs. Anything the workspace captured.
 
-Use artifacts when the user wants to cite a specific document, replay a session, or read the underlying source.
+Use artifacts when the user wants to cite a specific document or read the underlying source.
 
 | User question | Tool to start with |
 |---|---|
 | "Find the latest SOX checklist" | [`search_artifacts`](/tools/artifacts) |
 | "Show me the full text" | [`get_artifact_content`](/tools/artifacts) |
-| "Cite specific lines" | [`get_artifact_content`](/tools/artifacts) with `start_line` / `end_line` |
+| "Cite specific lines" | [`get_artifact_content`](/tools/artifacts) with `mode: "range"` and `start_line` / `end_line` |
 
 ## Always follow up search with content
 

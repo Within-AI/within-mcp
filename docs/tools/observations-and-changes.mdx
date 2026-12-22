@@ -11,12 +11,12 @@ Use these tools to answer "What changed?", "What happened?", and "What evidence 
 | `get_recent_process_changes` | Find processes that have changed recently. |
 | `get_process_observations` | Understand how a process was performed and where a run differed from the documented approach. |
 | `get_observation_citation` | Examine the activity timeline behind an observation. Workspace admins only. |
-| `list_sessions` | Review individual captures and the people and processes involved. |
+| `list_sessions` | Review individual captures, who recorded them, and how many processes each one updated. |
 | `get_capture_stats` | Assess capture activity and participation, or compare contributions over time. |
 
 ## Working with evidence
 
-An observation describes a captured execution of a process. Its activity timeline shows the underlying actions. Use observations to find a relevant example, then inspect its timeline for supporting evidence.
+An observation describes a captured execution of a process. When it's linked to a capture session, that session's activity timeline shows the underlying actions. Use observations to find a relevant example, then inspect its timeline for supporting evidence.
 
 Observations can highlight useful departures from the documented process as well as friction or workarounds. Compare multiple observations before describing a pattern as recurring. Include timestamps when citing evidence.
 
@@ -56,14 +56,14 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "limit": {
       "default": 20,
-      "maximum": 100,
-      "minimum": 1,
       "type": "integer"
     },
     "mcp_thread_id": {
@@ -75,14 +75,14 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
-  "type": "object",
   "required": [
     "context"
   ],
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -115,8 +115,10 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "process_resource_key": {
@@ -135,13 +137,10 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
     },
     "limit": {
       "default": 5,
-      "maximum": 100,
-      "minimum": 1,
       "type": "integer"
     },
     "offset": {
       "default": 0,
-      "minimum": 0,
       "type": "integer"
     },
     "verbosity": {
@@ -161,15 +160,15 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context",
     "process_resource_key"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -202,8 +201,10 @@ Available to workspace admins. The tool doesn't appear for other users.
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "observation_resource_key": {
@@ -221,7 +222,6 @@ Available to workspace admins. The tool doesn't appear for other users.
     "activity_block_index": {
       "anyOf": [
         {
-          "minimum": 0,
           "type": "integer"
         },
         {
@@ -239,15 +239,15 @@ Available to workspace admins. The tool doesn't appear for other users.
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context",
     "observation_resource_key"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -291,77 +291,10 @@ If no time range is supplied, results cover all time.
 
 ```json
 {
-  "$defs": {
-    "PublicSessionStatus": {
-      "enum": [
-        "in_progress",
-        "disconnected",
-        "processing",
-        "completed",
-        "failed"
-      ],
-      "type": "string"
-    },
-    "PublicSessionType": {
-      "enum": [
-        "companion",
-        "interview",
-        "file_upload"
-      ],
-      "type": "string"
-    },
-    "SortOrder": {
-      "enum": [
-        "asc",
-        "desc"
-      ],
-      "type": "string"
-    },
-    "TimeRange": {
-      "properties": {
-        "period_days": {
-          "anyOf": [
-            {
-              "maximum": 365,
-              "minimum": 1,
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "since": {
-          "anyOf": [
-            {
-              "format": "date-time",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "until": {
-          "anyOf": [
-            {
-              "format": "date-time",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        }
-      },
-      "type": "object"
-    }
-  },
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "published": {
@@ -379,7 +312,13 @@ If no time range is supplied, results cover all time.
       "anyOf": [
         {
           "items": {
-            "$ref": "#/$defs/PublicSessionType"
+            "description": "Session types in product vocabulary.\n\nThe internal ``coaching`` type is the Companion recording feature; the\npublic surface uses the product name.",
+            "enum": [
+              "companion",
+              "interview",
+              "file_upload"
+            ],
+            "type": "string"
           },
           "type": "array"
         },
@@ -393,7 +332,15 @@ If no time range is supplied, results cover all time.
       "anyOf": [
         {
           "items": {
-            "$ref": "#/$defs/PublicSessionStatus"
+            "description": "Session lifecycle in product vocabulary.\n\n``CREATED`` and ``ARCHIVED`` have no public value: a created-only session\nnever connected and is excluded from every stat, and archived sessions are\nnever returned.",
+            "enum": [
+              "in_progress",
+              "disconnected",
+              "processing",
+              "completed",
+              "failed"
+            ],
+            "type": "string"
           },
           "type": "array"
         },
@@ -418,7 +365,55 @@ If no time range is supplied, results cover all time.
       "default": null
     },
     "time_range": {
-      "$ref": "#/$defs/TimeRange"
+      "description": "A relative (trailing-days) or absolute (explicit-bounds) time range.\n\nGrouped so a tool takes one range argument rather than three loose ones, and\nthe relative-vs-absolute precedence lives here instead of in every tool's\ndocstring. ``resolve()`` collapses it to concrete bounds.",
+      "properties": {
+        "period_days": {
+          "anyOf": [
+            {
+              "maximum": 365,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trailing range size in days, ending at 'until'. Ignored when 'since' is set."
+        },
+        "since": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inclusive start (ISO 8601). Takes precedence over period_days."
+        },
+        "until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inclusive end (ISO 8601)."
+        }
+      },
+      "type": "object",
+      "default": {
+        "period_days": null,
+        "since": null,
+        "until": null
+      }
     },
     "sort_by": {
       "default": "created_at",
@@ -431,18 +426,20 @@ If no time range is supplied, results cover all time.
       "type": "string"
     },
     "sort_order": {
-      "$ref": "#/$defs/SortOrder",
+      "description": "Sort direction. Standard across every list query.",
+      "enum": [
+        "asc",
+        "desc"
+      ],
+      "type": "string",
       "default": "desc"
     },
     "limit": {
       "default": 25,
-      "maximum": 100,
-      "minimum": 1,
       "type": "integer"
     },
     "offset": {
       "default": 0,
-      "minimum": 0,
       "type": "integer"
     },
     "mcp_thread_id": {
@@ -454,14 +451,14 @@ If no time range is supplied, results cover all time.
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
-  "type": "object",
   "required": [
     "context"
   ],
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -502,84 +499,22 @@ If no time range is supplied, the reporting window is the trailing 30 days. `lim
 
 ```json
 {
-  "$defs": {
-    "CaptureStatsDimension": {
-      "enum": [
-        "user",
-        "session_type",
-        "session_status"
-      ],
-      "type": "string"
-    },
-    "PublicSessionStatus": {
-      "enum": [
-        "in_progress",
-        "disconnected",
-        "processing",
-        "completed",
-        "failed"
-      ],
-      "type": "string"
-    },
-    "PublicSessionType": {
-      "enum": [
-        "companion",
-        "interview",
-        "file_upload"
-      ],
-      "type": "string"
-    },
-    "TimeRange": {
-      "properties": {
-        "period_days": {
-          "anyOf": [
-            {
-              "maximum": 365,
-              "minimum": 1,
-              "type": "integer"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "since": {
-          "anyOf": [
-            {
-              "format": "date-time",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "until": {
-          "anyOf": [
-            {
-              "format": "date-time",
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        }
-      },
-      "type": "object"
-    }
-  },
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "group_by": {
       "anyOf": [
         {
-          "$ref": "#/$defs/CaptureStatsDimension"
+          "description": "Grouping dimension for capture stats. ``None`` means no breakdown.",
+          "enum": [
+            "user",
+            "session_type",
+            "session_status"
+          ],
+          "type": "string"
         },
         {
           "type": "null"
@@ -599,13 +534,67 @@ If no time range is supplied, the reporting window is the trailing 30 days. `lim
       "default": null
     },
     "time_range": {
-      "$ref": "#/$defs/TimeRange"
+      "description": "A relative (trailing-days) or absolute (explicit-bounds) time range.\n\nGrouped so a tool takes one range argument rather than three loose ones, and\nthe relative-vs-absolute precedence lives here instead of in every tool's\ndocstring. ``resolve()`` collapses it to concrete bounds.",
+      "properties": {
+        "period_days": {
+          "anyOf": [
+            {
+              "maximum": 365,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trailing range size in days, ending at 'until'. Ignored when 'since' is set."
+        },
+        "since": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inclusive start (ISO 8601). Takes precedence over period_days."
+        },
+        "until": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Inclusive end (ISO 8601)."
+        }
+      },
+      "type": "object",
+      "default": {
+        "period_days": null,
+        "since": null,
+        "until": null
+      }
     },
     "session_types": {
       "anyOf": [
         {
           "items": {
-            "$ref": "#/$defs/PublicSessionType"
+            "description": "Session types in product vocabulary.\n\nThe internal ``coaching`` type is the Companion recording feature; the\npublic surface uses the product name.",
+            "enum": [
+              "companion",
+              "interview",
+              "file_upload"
+            ],
+            "type": "string"
           },
           "type": "array"
         },
@@ -619,7 +608,15 @@ If no time range is supplied, the reporting window is the trailing 30 days. `lim
       "anyOf": [
         {
           "items": {
-            "$ref": "#/$defs/PublicSessionStatus"
+            "description": "Session lifecycle in product vocabulary.\n\n``CREATED`` and ``ARCHIVED`` have no public value: a created-only session\nnever connected and is excluded from every stat, and archived sessions are\nnever returned.",
+            "enum": [
+              "in_progress",
+              "disconnected",
+              "processing",
+              "completed",
+              "failed"
+            ],
+            "type": "string"
           },
           "type": "array"
         },
@@ -631,8 +628,6 @@ If no time range is supplied, the reporting window is the trailing 30 days. `lim
     },
     "limit": {
       "default": 20,
-      "maximum": 100,
-      "minimum": 1,
       "type": "integer"
     },
     "mcp_thread_id": {
@@ -644,14 +639,14 @@ If no time range is supplied, the reporting window is the trailing 30 days. `lim
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
-  "type": "object",
   "required": [
     "context"
   ],
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 

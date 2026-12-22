@@ -16,16 +16,16 @@ The user has zeroed in on a target process or value stream and wants the assista
 
 <Steps>
   <Step title="Confirm the workspace">
-    Call [`list_accessible_workspaces`](/tools/workspace) and switch if needed.
+    Call [`list_accessible_workspaces`](/tools/workspace) to confirm which workspace this connection uses. To work in a different workspace, the user reconnects.
   </Step>
   <Step title="Pull the target process">
-    Call [`search`](/tools/entry-points) → [`fetch`](/tools/entry-points), or [`fetch`](/tools/entry-points) directly if the ID is known. Then [`get_process_details`](/tools/process-index) for the full nested payload: current version, dependencies, hierarchy node, version history.
+    Call [`search`](/tools/entry-points) → [`fetch`](/tools/entry-points), or [`fetch`](/tools/entry-points) directly if the ID is known. Then [`get_process_details`](/tools/process-index) with `scope: ["attributes", "tasks", "dependencies", "history"]` for the full nested payload: current version, dependencies, hierarchy node, version history.
   </Step>
   <Step title="Place it in context">
-    Call [`get_hierarchy_node_details`](/tools/process-index) — parent value stream, sibling processes that may share patterns.
+    Call [`get_hierarchy_node_details`](/tools/process-index) on the parent node — parent value stream, sibling processes that may share patterns.
   </Step>
   <Step title="Read recent changes">
-    Call [`get_recent_process_changes`](/tools/observations-and-changes) — version evolution. What has the team been changing? In which direction?
+    Read the version history returned by [`get_process_details`](/tools/process-index) — version evolution. What has the team been changing? In which direction?
   </Step>
   <Step title="Read all observations">
     Call [`get_process_observations`](/tools/observations-and-changes) across versions. Look for repeated deviation patterns, exception types, manual workarounds.
@@ -34,10 +34,10 @@ The user has zeroed in on a target process or value stream and wants the assista
     For three to five representative observations, call [`get_observation_citation`](/tools/observations-and-changes) — primary-source detail of how the process runs in practice (not how it's documented).
   </Step>
   <Step title="Walk the dependency graph in the index">
-    The `dependencies` field on `get_process_details` lists the upstream and downstream processes by ID. For each one, [`fetch`](/tools/entry-points) the process, then call [`get_process_details`](/tools/process-index) for the full payload. Read its steps, its own dependencies, and its recent observations.
+    The `dependencies` field on `get_process_details` lists the downstream processes (the ones that depend on this one) by ID. For each one, [`fetch`](/tools/entry-points) the process, then call [`get_process_details`](/tools/process-index) with `scope: ["tasks", "dependencies", "observations"]` for the full payload. Read its steps, its own dependencies, and its recent observations.
 
     Repeat for as many hops as the thesis needs:
-    - **Upstream**: what feeds this. Root cause / input quality matters for transformation viability.
+    - **Upstream**: the MCP doesn't return what feeds this process. If the thesis needs it, say so as an open question. Root cause / input quality matters for transformation viability.
     - **Downstream**: blast radius if we change it. Surfacing this early prevents under-scoped proposals.
 
     <Tip>
@@ -45,13 +45,13 @@ The user has zeroed in on a target process or value stream and wants the assista
     </Tip>
   </Step>
   <Step title="Cross-check sibling processes">
-    From the [`get_hierarchy_node_details`](/tools/process-index) payload returned earlier, [`fetch`](/tools/entry-points) two or three sibling processes under the same value stream. If they share patterns, controls, or systems with the target, the transformation thesis may need to address them too.
+    From the parent node's `children` in the [`get_hierarchy_node_details`](/tools/process-index) payload returned earlier, [`fetch`](/tools/entry-points) two or three sibling processes under the same value stream. If they share patterns, controls, or systems with the target, the transformation thesis may need to address them too.
   </Step>
   <Step title="Synthesize the thesis">
     Structure the answer as:
 
     - **Current state**: how the process actually runs (cite observations).
-    - **Blast radius**: upstream feeders and downstream dependents.
+    - **Blast radius**: downstream dependents.
     - **Pain pattern**: the deviation, manual, or duplication signal — with evidence.
     - **Intervention points**: where to change, ranked by leverage and risk.
     - **Open questions**: what evidence is missing that would strengthen or invalidate the thesis.

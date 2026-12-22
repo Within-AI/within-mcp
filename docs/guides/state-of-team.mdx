@@ -16,17 +16,17 @@ A team manager is checking in on the processes they own. The assistant should pr
 
 <Steps>
   <Step title="Confirm the workspace">
-    Call [`list_accessible_workspaces`](/tools/workspace) and switch if needed.
+    Call [`list_accessible_workspaces`](/tools/workspace) to confirm which workspace this connection uses. To work in a different workspace, the user reconnects.
   </Step>
   <Step title="Pull the team's slice of the index">
     Call [`get_process_hierarchy`](/tools/process-index) rooted at the team's value-stream node.
   </Step>
   <Step title="Find what's changed">
-    Call [`get_recent_process_changes`](/tools/observations-and-changes) — the workspace-wide feed of recently-edited process versions, filtered to this team's tree. Use this as your shortlist.
+    Call [`get_recent_process_changes`](/tools/observations-and-changes) — the workspace-wide feed of recently-edited process versions. Keep the ones in this team's tree and use them as your shortlist.
   </Step>
   <Step title="Drill into the recently-changed processes">
     For each process from the previous step:
-    - [`get_process_details`](/tools/process-index) for current state, dependencies, and version label
+    - [`get_process_details`](/tools/process-index) with `scope: ["attributes", "dependencies"]` for current state, dependencies, and version label
     - [`get_process_observations`](/tools/observations-and-changes) for a recent observation summary (default `verbosity="summary"`)
   </Step>
   <Step title="Spot-check emerging deviations">

@@ -39,9 +39,14 @@ Within exposes two useful levels of process evidence. L3 is the process graph: t
     Use [`search_processes`](/tools/process-index) when you know the topic, or [`get_process_hierarchy`](/tools/process-index) when you need to browse the process tree. If the result is a hierarchy node rather than a leaf process, inspect it with `get_hierarchy_node_details` before choosing a process.
 
     ```javascript
-    search_processes({ "query": "shipment exceptions", "top_k": 5 })
+    search_processes({
+      "context": "Searching the organization's processes for shipment exception handling to locate the process a developer plans to build against.",
+      "query": "shipment exceptions",
+      "top_k": 5
+    })
 
     get_hierarchy_node_details({
+      "context": "Inspecting a process hierarchy group returned by search to find the leaf process that matches the planned agent build.",
       "node": { "node_resource_key": "<NODE_RESOURCE_KEY>" }
     })
     ```
@@ -52,6 +57,7 @@ Within exposes two useful levels of process evidence. L3 is the process graph: t
 
     ```javascript
     get_process_details({
+      "context": "Retrieving current tasks, downstream dependencies, policies, and version history for the process a developer is building an agent against.",
       "process_resource_key": "<PROCESS_RESOURCE_KEY>",
       "scope": ["tasks", "dependencies", "policies", "history"]
     })
@@ -63,6 +69,7 @@ Within exposes two useful levels of process evidence. L3 is the process graph: t
 
     ```javascript
     get_process_observations({
+      "context": "Scanning summary observations of captured runs to choose representative examples before confirming material claims for an agent build.",
       "process_resource_key": "<PROCESS_RESOURCE_KEY>",
       "limit": 10,
       "offset": 0,
@@ -70,6 +77,7 @@ Within exposes two useful levels of process evidence. L3 is the process graph: t
     })
 
     get_observation_citation({
+      "context": "Retrieving one block of the activity timeline behind an observation to confirm a material behavioral claim for an agent build.",
       "observation_resource_key": "<OBSERVATION_RESOURCE_KEY>",
       "verbosity": "medium",
       "activity_block_index": 3

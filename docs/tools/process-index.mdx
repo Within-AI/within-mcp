@@ -51,8 +51,10 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "query": {
@@ -60,8 +62,6 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
     },
     "top_k": {
       "default": 10,
-      "maximum": 10,
-      "minimum": 1,
       "type": "integer"
     },
     "mcp_thread_id": {
@@ -73,15 +73,15 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context",
     "query"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -122,37 +122,10 @@ If `root` is supplied, include its identifier or name. Omit `root` to start from
 
 ```json
 {
-  "$defs": {
-    "NodeSelector": {
-      "properties": {
-        "node_resource_key": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "node_name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        }
-      },
-      "type": "object"
-    }
-  },
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "attribute_keys": {
@@ -172,7 +145,33 @@ If `root` is supplied, include its identifier or name. Omit `root` to start from
     "root": {
       "anyOf": [
         {
-          "$ref": "#/$defs/NodeSelector"
+          "properties": {
+            "node_resource_key": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Hierarchy node resource key."
+            },
+            "node_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Hierarchy node name (exact match)."
+            }
+          },
+          "type": "object"
         },
         {
           "type": "null"
@@ -193,13 +192,10 @@ If `root` is supplied, include its identifier or name. Omit `root` to start from
     },
     "limit": {
       "default": 50,
-      "maximum": 100,
-      "minimum": 1,
       "type": "integer"
     },
     "offset": {
       "default": 0,
-      "minimum": 0,
       "type": "integer"
     },
     "mcp_thread_id": {
@@ -211,14 +207,14 @@ If `root` is supplied, include its identifier or name. Omit `root` to start from
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -253,43 +249,42 @@ Scheduled for deprecation on 2026-12-31. Use `query_process_hierarchy` with the 
 
 ```json
 {
-  "$defs": {
-    "NodeSelector": {
-      "properties": {
-        "node_resource_key": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        },
-        "node_name": {
-          "anyOf": [
-            {
-              "type": "string"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "default": null
-        }
-      },
-      "type": "object"
-    }
-  },
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "root": {
       "anyOf": [
         {
-          "$ref": "#/$defs/NodeSelector"
+          "properties": {
+            "node_resource_key": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Hierarchy node resource key."
+            },
+            "node_name": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "Hierarchy node name (exact match)."
+            }
+          },
+          "type": "object"
         },
         {
           "type": "null"
@@ -317,14 +312,14 @@ Scheduled for deprecation on 2026-12-31. Use `query_process_hierarchy` with the 
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
-  "type": "object",
   "required": [
     "context"
   ],
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -358,8 +353,13 @@ Supply at least one of `node.node_resource_key` or `node.node_name`.
 
 ```json
 {
-  "$defs": {
-    "NodeSelector": {
+  "additionalProperties": false,
+  "properties": {
+    "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
+      "type": "string"
+    },
+    "node": {
       "properties": {
         "node_resource_key": {
           "anyOf": [
@@ -370,7 +370,8 @@ Supply at least one of `node.node_resource_key` or `node.node_name`.
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "Hierarchy node resource key."
         },
         "node_name": {
           "anyOf": [
@@ -381,18 +382,11 @@ Supply at least one of `node.node_resource_key` or `node.node_name`.
               "type": "null"
             }
           ],
-          "default": null
+          "default": null,
+          "description": "Hierarchy node name (exact match)."
         }
       },
       "type": "object"
-    }
-  },
-  "properties": {
-    "context": {
-      "type": "string"
-    },
-    "node": {
-      "$ref": "#/$defs/NodeSelector"
     },
     "mcp_thread_id": {
       "anyOf": [
@@ -403,15 +397,15 @@ Supply at least one of `node.node_resource_key` or `node.node_name`.
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context",
     "node"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -453,8 +447,10 @@ Omit `scope` to return attributes; pass `[]` to return only the process summary.
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "attribute_keys": {
@@ -528,14 +524,14 @@ Omit `scope` to return attributes; pass `[]` to return only the process summary.
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -573,8 +569,10 @@ Scheduled for deprecation on 2026-12-31. Use `query_process_details` with the sa
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "process_resource_key": {
@@ -631,14 +629,14 @@ Scheduled for deprecation on 2026-12-31. Use `query_process_details` with the sa
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
-  "type": "object",
   "required": [
     "context"
   ],
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
