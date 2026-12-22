@@ -24,7 +24,7 @@ A process performer — an AP lead, ops manager, recruiter, analyst — asks the
     If results are still sparse, call [`get_process_hierarchy`](/tools/process-index) to orient on the right value stream, then drill in.
   </Step>
   <Step title="Fetch the matched process">
-    Use [`fetch`](/tools/entry-points) to read steps, policies, inputs, outputs, and dependencies. If you need the richer nested payload (full version metadata or every dependency ID), call [`get_process_details`](/tools/process-index) directly.
+    Use [`fetch`](/tools/entry-points) to read steps, policies, and dependencies. If you need the richer nested payload (full version metadata, every dependency ID, or the input and output documents), call [`get_process_details`](/tools/process-index) with those sections in `scope`, such as `"dependencies"` or `"linked_artifacts"`.
   </Step>
   <Step title="Pull recent observations">
     Call [`get_process_observations`](/tools/observations-and-changes) to find emerging edge cases and exception patterns. Default `verbosity="summary"` is the scan; bump to `"full"` when you want the rich payload inline.
@@ -33,7 +33,7 @@ A process performer — an AP lead, ops manager, recruiter, analyst — asks the
     Call [`get_observation_citation`](/tools/observations-and-changes) to read the exact user actions behind a deviation. This is the most "primary source" evidence the workspace has.
   </Step>
   <Step title="Check boundaries (optional)">
-    If the task touches another team or system, read the `dependencies` field already returned by [`get_process_details`](/tools/process-index). To go deeper on a handoff, [`fetch`](/tools/entry-points) the referenced upstream or downstream process and read its steps and observations the same way.
+    If the task touches another team or system, read the `dependencies` field from [`get_process_details`](/tools/process-index) (request it with `scope: ["dependencies"]`). To go deeper on a handoff, [`fetch`](/tools/entry-points) the referenced downstream process and read its steps and observations the same way.
   </Step>
   <Step title="Synthesize">
     "Here's how your team does this. Here's the deviation pattern from last quarter. Here's what to watch for."

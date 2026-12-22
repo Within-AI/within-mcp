@@ -51,8 +51,10 @@ This tool has no additional parameters beyond the shared parameters.
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "mcp_thread_id": {
@@ -64,14 +66,14 @@ This tool has no additional parameters beyond the shared parameters.
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
-  "type": "object",
   "required": [
     "context"
   ],
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -101,19 +103,18 @@ This tool has no additional parameters beyond the shared parameters.
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "limit": {
       "default": 25,
-      "maximum": 100,
-      "minimum": 1,
       "type": "integer"
     },
     "offset": {
       "default": 0,
-      "minimum": 0,
       "type": "integer"
     },
     "mcp_thread_id": {
@@ -125,14 +126,14 @@ This tool has no additional parameters beyond the shared parameters.
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
-  "type": "object",
   "required": [
     "context"
   ],
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 

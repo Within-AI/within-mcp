@@ -23,7 +23,7 @@ Use this pattern when a platform lead, AI architect, or transformation owner nee
   </Step>
   <Step title="Fan out in parallel across leaves">
     For each leaf:
-    - [`get_process_details`](/tools/process-index) — current version, steps, dependencies, and relevant attributes.
+    - [`get_process_details`](/tools/process-index) with `scope: ["attributes", "tasks", "dependencies"]` — current version, steps, dependencies, and relevant attributes.
     - [`get_process_observations`](/tools/observations-and-changes) — a bounded set of captured runs in summary mode. Record the returned count without treating it as total process volume.
 
     <Tip>

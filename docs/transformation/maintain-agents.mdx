@@ -23,9 +23,13 @@ This gives the next review a known comparison point. The Within MCP supplies the
 Start with the recent workspace change feed, then retrieve the current details for processes used by the agent.
 
 ```javascript
-get_recent_process_changes({ "limit": 50 })
+get_recent_process_changes({
+  "context": "Reviewing recent process version changes across the workspace to find updates that may affect a released agent's saved baseline.",
+  "limit": 50
+})
 
 get_process_details({
+  "context": "Retrieving current tasks, downstream dependencies, policies, and version history for a process a released agent depends on, for baseline comparison.",
   "process_resource_key": "<PROCESS_RESOURCE_KEY>",
   "scope": ["tasks", "dependencies", "policies", "history"]
 })

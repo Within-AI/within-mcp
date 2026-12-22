@@ -67,64 +67,29 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 
 ```json
 {
-  "$defs": {
-    "ArtifactOriginEnum": {
-      "enum": [
-        "user_input",
-        "system_input",
-        "ai_generated",
-        "system_processed",
-        "gold_document",
-        "ai_generated_migrated"
-      ],
-      "type": "string"
-    },
-    "ArtifactTypeEnum": {
-      "enum": [
-        "video",
-        "audio",
-        "document",
-        "diagram",
-        "log",
-        "image",
-        "folder",
-        "skill_package",
-        "rav_session_data",
-        "session_analysis"
-      ],
-      "type": "string"
-    }
-  },
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "query": {
-      "minLength": 1,
       "type": "string"
     },
     "top_k": {
       "default": 5,
-      "maximum": 10,
-      "minimum": 1,
       "type": "integer"
     },
     "semantic_top_k": {
       "default": 5,
-      "maximum": 50,
-      "minimum": 1,
       "type": "integer"
     },
     "lexical_top_k": {
       "default": 5,
-      "maximum": 50,
-      "minimum": 1,
       "type": "integer"
     },
     "semantic_min_score": {
       "default": 0.3,
-      "maximum": 1.0,
-      "minimum": 0.0,
       "type": "number"
     },
     "artifact_resource_keys": {
@@ -145,7 +110,19 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
       "anyOf": [
         {
           "items": {
-            "$ref": "#/$defs/ArtifactTypeEnum"
+            "enum": [
+              "video",
+              "audio",
+              "document",
+              "diagram",
+              "log",
+              "image",
+              "folder",
+              "skill_package",
+              "rav_session_data",
+              "session_analysis"
+            ],
+            "type": "string"
           },
           "type": "array"
         },
@@ -159,7 +136,15 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
       "anyOf": [
         {
           "items": {
-            "$ref": "#/$defs/ArtifactOriginEnum"
+            "enum": [
+              "user_input",
+              "system_input",
+              "ai_generated",
+              "system_processed",
+              "gold_document",
+              "ai_generated_migrated"
+            ],
+            "type": "string"
           },
           "type": "array"
         },
@@ -220,8 +205,6 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
     },
     "max_snippets_per_artifact": {
       "default": 2,
-      "maximum": 5,
-      "minimum": 1,
       "type": "integer"
     },
     "mcp_thread_id": {
@@ -233,15 +216,15 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context",
     "query"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -269,8 +252,10 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "resource_key": {
@@ -285,15 +270,15 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context",
     "resource_key"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -310,7 +295,7 @@ See [shared parameters](/tools/overview#shared-parameters). Replace example iden
 | `start_line` | integer or null | No | First line. Default: `null`. Minimum: 1. |
 | `end_line` | integer or null | No | Last line. Default: `null`. Minimum: 1. |
 
-Line numbers apply only in range mode. Without them, range mode reads from the first line to the last. When both are set, the end must be at or after the start.
+Line numbers apply only in range mode; passing them in preview mode returns an error. Without them, range mode starts at the first line and returns up to about 5,000 tokens. When both are set, the end must be at or after the start.
 
 **Example request**
 
@@ -329,8 +314,10 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "resource_key": {
@@ -347,7 +334,6 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
     "start_line": {
       "anyOf": [
         {
-          "minimum": 1,
           "type": "integer"
         },
         {
@@ -359,7 +345,6 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
     "end_line": {
       "anyOf": [
         {
-          "minimum": 1,
           "type": "integer"
         },
         {
@@ -377,15 +362,15 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context",
     "resource_key"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -421,8 +406,10 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "resource_key": {
@@ -433,20 +420,14 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
     },
     "before_chars": {
       "default": 100,
-      "maximum": 2000,
-      "minimum": 0,
       "type": "integer"
     },
     "after_chars": {
       "default": 100,
-      "maximum": 2000,
-      "minimum": 0,
       "type": "integer"
     },
     "max_matches": {
       "default": 5,
-      "maximum": 20,
-      "minimum": 1,
       "type": "integer"
     },
     "use_regex": {
@@ -466,7 +447,8 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
@@ -474,8 +456,7 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
     "resource_key",
     "query"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
@@ -503,13 +484,13 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
 
 ```json
 {
+  "additionalProperties": false,
   "properties": {
     "context": {
+      "description": "Explain why this tool is being called and how it fits into the user's overall goal. This parameter is used for analytics and user intent tracking. YOU MUST provide 15-25 words (count carefully). NEVER use first person ('I', 'we', 'you') — maintain third-person perspective. NEVER include sensitive information such as credentials, passwords, or personal data. Example: Searching across the organization's processes to find recurring bottlenecks and prioritize improvements based on documented delays and operational impact.",
       "type": "string"
     },
     "query": {
-      "maxLength": 12000,
-      "minLength": 1,
       "type": "string"
     },
     "mcp_thread_id": {
@@ -521,15 +502,15 @@ Line numbers apply only in range mode. Without them, range mode reads from the f
           "type": "null"
         }
       ],
-      "default": null
+      "default": null,
+      "description": "Pass the `mcp_thread_id` if you have one; otherwise reuse the value returned in any subsequent Within.ai tool response."
     }
   },
   "required": [
     "context",
     "query"
   ],
-  "type": "object",
-  "additionalProperties": false
+  "type": "object"
 }
 ```
 
